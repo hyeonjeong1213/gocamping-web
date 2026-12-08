@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoCamping Map | 전국 캠핑장 조회</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Kakao Maps SDK -->
+  <script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=9efbaba173157a48e6cc1f0bd5c4cc09"></script>
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="navbar">
+    <div class="logo">GOCAMPING</div>
+    <div class="nav-actions">
+      <button id="btn-bookmarks" class="btn-outline-dark hidden">내 찜 목록</button>
+      <span id="user-email" class="user-badge hidden"></span>
+      <button id="btn-open-auth" class="btn-dark">로그인 / 회원가입</button>
+      <button id="btn-logout" class="btn-outline-dark hidden">로그아웃</button>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 (좌측 목록 + 우측 지도) -->
+  <main class="main-container">
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="캠핑장 이름 또는 지역 검색..." />
+        <button id="btn-search" class="btn-dark">검색</button>
+      </div>
+      <div class="filter-bar">
+        <span id="result-count">캠핑장 불러오는 중...</span>
+        <button id="btn-reset" class="btn-text">전체보기</button>
+      </div>
+      <ul id="camping-list" class="camping-list">
+        <!-- JS에서 캠핑장 카드 렌더링 -->
+      </ul>
+    </aside>
+
+    <section class="map-section">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <!-- 로그인 / 회원가입 모달 -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="auth-title">로그인</h2>
+        <button id="btn-close-auth" class="btn-close">&times;</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-email">이메일</label>
+        <input type="email" id="auth-email" required placeholder="example@email.com" />
+        
+        <label for="auth-password">비밀번호 (6자 이상)</label>
+        <input type="password" id="auth-password" required minlength="6" placeholder="비밀번호 입력" />
+        
+        <p id="auth-error" class="error-msg"></p>
+        <button type="submit" id="btn-submit-auth" class="btn-dark full-width">로그인</button>
+      </form>
+      <div class="modal-footer">
+        <span id="auth-switch-text">계정이 없으신가요?</span>
+        <button type="button" id="btn-switch-mode" class="btn-text">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 진입 JS 모듈 -->
+  <script type="module" src="js/map.js"></script>
+</body>
+</html>
